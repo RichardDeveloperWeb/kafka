@@ -1,63 +1,6 @@
 <script setup lang="ts">
 import ContentPage from '@/components/public/ContentPage.vue';
 import { Badge } from '@/components/ui/badge';
-
-type HierarchyNode = {
-    title: string;
-    detail: string;
-    children?: HierarchyNode[];
-};
-
-const hierarchy: HierarchyNode[] = [
-    {
-        title: 'Mi cuenta',
-        detail: 'Resumen de actividad y accesos rápidos del cliente.',
-        children: [
-            {
-                title: 'Catálogo',
-                detail: 'Exploración de productos y ficha de detalle.',
-            },
-            {
-                title: 'Carrito',
-                detail: 'Productos elegidos antes de confirmar la compra.',
-                children: [
-                    {
-                        title: 'Finalizar compra',
-                        detail: 'Dirección de entrega y confirmación del pedido.',
-                    },
-                ],
-            },
-            {
-                title: 'Preventas',
-                detail: 'Reservas, depósitos y fechas de salida.',
-            },
-            {
-                title: 'Pedidos',
-                detail: 'Historial de compras del cliente.',
-                children: [
-                    {
-                        title: 'Detalle de pedido',
-                        detail: 'Artículos, totales y estado de la compra.',
-                    },
-                ],
-            },
-            {
-                title: 'Direcciones',
-                detail: 'Direcciones guardadas para la entrega.',
-                children: [
-                    {
-                        title: 'Crear dirección',
-                        detail: 'Formulario para añadir una dirección nueva.',
-                    },
-                    {
-                        title: 'Editar dirección',
-                        detail: 'Actualización de una dirección existente.',
-                    },
-                ],
-            },
-        ],
-    },
-];
 </script>
 
 <template>
@@ -94,76 +37,14 @@ const hierarchy: HierarchyNode[] = [
             </p>
 
             <div
-                class="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-7"
+                class="mt-6 overflow-hidden rounded-2xl border border-border bg-card p-3 sm:p-5"
             >
-                <ol class="space-y-4">
-                    <li v-for="node in hierarchy" :key="node.title">
-                        <article
-                            class="rounded-xl border border-border bg-background p-5"
-                        >
-                            <div
-                                class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
-                            >
-                                <div>
-                                    <h3 class="font-semibold text-foreground">
-                                        {{ node.title }}
-                                    </h3>
-                                    <p
-                                        class="mt-1 text-sm text-muted-foreground"
-                                    >
-                                        {{ node.detail }}
-                                    </p>
-                                </div>
-                                <Badge variant="secondary" class="w-fit">
-                                    Raíz
-                                </Badge>
-                            </div>
-
-                            <ol
-                                v-if="node.children"
-                                class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
-                            >
-                                <li
-                                    v-for="child in node.children"
-                                    :key="child.title"
-                                    class="rounded-lg border border-border bg-card p-4"
-                                >
-                                    <h4
-                                        class="text-sm font-semibold text-foreground"
-                                    >
-                                        {{ child.title }}
-                                    </h4>
-                                    <p
-                                        class="mt-1 text-xs leading-5 text-muted-foreground"
-                                    >
-                                        {{ child.detail }}
-                                    </p>
-
-                                    <ol
-                                        v-if="child.children"
-                                        class="mt-4 space-y-2 border-l border-border pl-3"
-                                    >
-                                        <li
-                                            v-for="leaf in child.children"
-                                            :key="leaf.title"
-                                        >
-                                            <p
-                                                class="text-xs font-medium text-foreground"
-                                            >
-                                                {{ leaf.title }}
-                                            </p>
-                                            <p
-                                                class="text-xs text-muted-foreground"
-                                            >
-                                                {{ leaf.detail }}
-                                            </p>
-                                        </li>
-                                    </ol>
-                                </li>
-                            </ol>
-                        </article>
-                    </li>
-                </ol>
+                <img
+                    src="/images/mapa-jerarquico.jpeg"
+                    alt="Mapa jerárquico del área de cliente"
+                    class="h-auto w-full rounded-xl"
+                    loading="lazy"
+                />
             </div>
         </section>
 
